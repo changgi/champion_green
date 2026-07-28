@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책 공지 찾기 · 행정안전부 대변인실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7EBEE;
+    --card:#FFFFFF;
+    --ink:#0E1A24;
+    --ink-2:#5A6B78;
+    --ink-3:#8B99A3;
+    --rule:#CDD6DC;
+    --mark:#DFF23F;
+    --focus:#0E1A24;
+    --sans:"IBM Plex Sans KR", system-ui, -apple-system, "Malgun Gothic", "맑은 고딕", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px;}
+
+  /* ── 머리말 ───────────────────────────── */
+  header.masthead{padding:56px 0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--rule);}
+  h1{
+    font-size:clamp(30px,5vw,46px);
+    font-weight:700;
+    letter-spacing:-.035em;
+    line-height:1.1;
+    margin:18px 0 10px;
+  }
+  h1 .mark{
+    background:linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 94%, transparent 94%);
+    padding:0 2px;
+  }
+  .lede{margin:0;max-width:52ch;color:var(--ink-2);font-size:15px;}
+
+  /* ── 검색·필터 막대 ───────────────────── */
+  .controls{
+    position:sticky;top:0;z-index:10;
+    background:var(--paper);
+    padding:16px 0 14px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:28px;
+  }
+  .searchrow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;}
+  .field{
+    flex:1 1 320px;
+    position:relative;
+    display:flex;align-items:center;
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:2px;
+  }
+  .field:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(14,26,36,.12);}
+  .field svg{width:16px;height:16px;margin:0 0 0 14px;flex:none;color:var(--ink-3);}
+  #search{
+    flex:1;border:0;background:none;outline:none;
+    font-family:var(--sans);font-size:15px;color:var(--ink);
+    padding:13px 12px;min-width:0;
+  }
+  #search::placeholder{color:var(--ink-3);}
+  .kbd{
+    font-family:var(--mono);font-size:10px;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:2px;
+    padding:2px 6px;margin-right:10px;flex:none;
+  }
+  .tally{
+    flex:none;display:flex;align-items:baseline;gap:8px;
+    padding:0 4px;align-self:center;
+  }
+  .tally-num{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em;}
+  .tally-lab{font-size:12px;color:var(--ink-2);letter-spacing:.02em;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .chip{
+    font-family:var(--sans);font-size:13px;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 12px;border-radius:999px;
+    border:1px solid var(--rule);background:transparent;color:var(--ink);
+    cursor:pointer;transition:background .12s ease,color .12s ease,border-color .12s ease;
+  }
+  .chip:hover{border-color:var(--ink-2);}
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex:none;}
+  .chip .n{font-family:var(--mono);font-size:11px;color:var(--ink-2);}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.66);}
+  .chip:focus-visible,#search:focus-visible,.reset:focus-visible,.tel:focus-visible{
+    outline:2px solid var(--focus);outline-offset:2px;
+  }
+
+  /* ── 카드 ─────────────────────────────── */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(288px,1fr));
+    gap:14px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:18px 18px 14px;
+    display:flex;flex-direction:column;
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,26,36,.09);}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .field-tag{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:.06em;color:var(--ink-2);
+  }
+  .field-tag .dot{width:7px;height:7px;border-radius:50%;flex:none;}
+  .no{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.06em;}
+  .title{
+    font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.35;
+    margin:14px 0 18px;
+  }
+  .meta{
+    border-top:1px solid var(--rule);
+    padding-top:12px;margin-top:auto;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .dept{font-size:13px;color:var(--ink-2);}
+  .tel{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    color:var(--ink);text-decoration:none;white-space:nowrap;
+    border-bottom:1px solid var(--rule);
+  }
+  .tel:hover{border-bottom-color:var(--ink);}
+  mark{background:var(--mark);color:var(--ink);padding:0 1px;border-radius:1px;}
+
+  /* ── 결과 없음 ────────────────────────── */
+  .empty{
+    display:none;
+    border:1px dashed var(--rule);
+    border-radius:2px;
+    padding:56px 24px;text-align:center;
+  }
+  .empty h2{font-size:18px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em;}
+  .empty p{margin:0 0 20px;color:var(--ink-2);font-size:14px;}
+  .reset{
+    font-family:var(--sans);font-size:13px;
+    background:var(--ink);color:#fff;border:0;border-radius:2px;
+    padding:9px 18px;cursor:pointer;
+  }
+  .reset:hover{background:#1d2f3d;}
+
+  footer{
+    margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);
+    font-family:var(--mono);font-size:11px;color:var(--ink-3);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.04em;
+  }
+
+  @media (max-width:560px){
+    .wrap{padding:0 18px 64px;}
+    header.masthead{padding:36px 0 20px;}
+    .tally{width:100%;justify-content:flex-start;}
+    .kbd{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+    .card:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">행정안전부 대변인실 · 정책 공지 안내</div>
+    <h1>담당과와 연락처를<br><span class="mark">한 화면에서</span> 찾습니다</h1>
+    <p class="lede">제목이나 분야를 입력하면 바로 걸러집니다. 연락처를 누르면 전화가 연결됩니다.</p>
+  </header>
+
+  <div class="controls">
+    <div class="searchrow">
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+        </svg>
+        <input id="search" type="search" autocomplete="off" placeholder="제목 또는 분야 검색 (예: 안전, 민원포털)" aria-label="제목 또는 분야로 검색">
+        <span class="kbd">/</span>
+      </div>
+      <div class="tally">
+        <span class="tally-num" id="count">0</span>
+        <span class="tally-lab">건 표시 중</span>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="분야 필터"></div>
+  </div>
+
+  <main>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty">
+      <h2>조건에 맞는 공지가 없습니다</h2>
+      <p>검색어를 줄이거나 분야를 전체로 되돌려 보세요.</p>
+      <button class="reset" id="reset" type="button">조건 초기화</button>
+    </div>
+  </main>
+
+  <footer>
+    <span>전체 10건 · 단일 HTML 배포본</span>
+    <span>내부 직원용 · 대변인실</span>
+  </footer>
+</div>
+
+<script>
+/* ────────────────────────────────────────────────
+   정책 공지 데이터 (정책공지.json 내용을 그대로 인라인)
+   ──────────────────────────────────────────────── */
+const 정책공지 = [
+  { id: 1,  분야: "행정혁신",   제목: "디지털혁신 우수사례 공모",        담당과: "디지털혁신과",     연락처: "044-205-1234" },
+  { id: 2,  분야: "안전관리",   제목: "여름철 폭우 대비 안전점검",       담당과: "재난관리정책과",   연락처: "044-205-2345" },
+  { id: 3,  분야: "민원서비스", 제목: "통합민원포털 개편 안내",          담당과: "민원혁신과",       연락처: "044-205-3456" },
+  { id: 4,  분야: "청렴윤리",   제목: "공직자 청렴교육 정례화",          담당과: "감사담당관실",     연락처: "044-205-4567" },
+  { id: 5,  분야: "행정혁신",   제목: "공공서비스 사용자 만족도 조사",   담당과: "정책기획관실",     연락처: "044-205-5678" },
+  { id: 6,  분야: "교육훈련",   제목: "하반기 신규 공무원 합동연수",     담당과: "인재개발과",       연락처: "044-205-6789" },
+  { id: 7,  분야: "국제협력",   제목: "OECD 디지털정부 워크숍",          담당과: "국제협력담당관실", 연락처: "044-205-7890" },
+  { id: 8,  분야: "민원서비스", 제목: "모바일 신분증 발급 확대",         담당과: "디지털혁신과",     연락처: "044-205-8901" },
+  { id: 9,  분야: "안전관리",   제목: "학교 안전점검 결과 발표",         담당과: "안전관리과",       연락처: "044-205-9012" },
+  { id: 10, 분야: "행정혁신",   제목: "공공데이터 개방 우수기관 시상",   담당과: "데이터정책과",     연락처: "044-205-0123" }
+];
+
+/* 분야별 식별 색 (스캔용 점 표시) */
+const 분야색 = {
+  "행정혁신":   "#3D6BA8",
+  "안전관리":   "#B4553C",
+  "민원서비스": "#2F7F6E",
+  "청렴윤리":   "#6B5AA6",
+  "교육훈련":   "#8A6D2F",
+  "국제협력":   "#37708F"
+};
+
+const $search = document.getElementById("search");
+const $chips  = document.getElementById("chips");
+const $grid   = document.getElementById("grid");
+const $empty  = document.getElementById("empty");
+const $count  = document.getElementById("count");
+const $reset  = document.getElementById("reset");
+
+let 선택분야 = "전체";
+
+/* ── 유틸 ── */
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/* 검색어와 일치하는 부분을 형광 표시 */
+function highlight(text, keyword) {
+  const safe = escapeHtml(text);
+  if (!keyword) return safe;
+  const re = new RegExp(escapeRegExp(escapeHtml(keyword)), "gi");
+  return safe.replace(re, (m) => `<mark>${m}</mark>`);
+}
+
+/* ── 분야 버튼 만들기 ── */
+function 분야버튼그리기() {
+  const 목록 = ["전체", ...new Set(정책공지.map((n) => n.분야))];
+  $chips.innerHTML = 목록.map((분야) => {
+    const 개수 = 분야 === "전체"
+      ? 정책공지.length
+      : 정책공지.filter((n) => n.분야 === 분야).length;
+    const 점 = 분야 === "전체"
+      ? ""
+      : `<span class="dot" style="background:${분야색[분야] || "#8B99A3"}"></span>`;
+    return `<button class="chip" type="button" data-field="${escapeHtml(분야)}"
+              aria-pressed="${분야 === 선택분야}">
+              ${점}${escapeHtml(분야)}<span class="n">${개수}</span>
+            </button>`;
+  }).join("");
+}
+
+/* ── 카드 그리기 ── */
+function 그리기() {
+  const 검색어 = $search.value.trim();
+  const 키 = 검색어.toLowerCase();
+
+  const 결과 = 정책공지.filter((n) => {
+    const 분야일치 = 선택분야 === "전체" || n.분야 === 선택분야;
+    const 검색일치 = !키 ||
+      n.제목.toLowerCase().includes(키) ||
+      n.분야.toLowerCase().includes(키);
+    return 분야일치 && 검색일치;
+  });
+
+  $count.textContent = 결과.length;
+
+  $grid.innerHTML = 결과.map((n) => `
+    <article class="card">
+      <div class="card-top">
+        <span class="field-tag">
+          <span class="dot" style="background:${분야색[n.분야] || "#8B99A3"}"></span>
+          ${highlight(n.분야, 검색어)}
+        </span>
+        <span class="no">NO.${String(n.id).padStart(2, "0")}</span>
+      </div>
+      <h2 class="title">${highlight(n.제목, 검색어)}</h2>
+      <div class="meta">
+        <span class="dept">${escapeHtml(n.담당과)}</span>
+        <a class="tel" href="tel:${escapeHtml(n.연락처.replace(/-/g, ""))}">${escapeHtml(n.연락처)}</a>
+      </div>
+    </article>
+  `).join("");
+
+  $empty.style.display = 결과.length ? "none" : "block";
+  $grid.style.display  = 결과.length ? "grid" : "none";
+}
+
+/* ── 이벤트 ── */
+$search.addEventListener("input", 그리기);
+
+$chips.addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  선택분야 = btn.dataset.field;
+  [...$chips.querySelectorAll(".chip")].forEach((c) => {
+    c.setAttribute("aria-pressed", String(c.dataset.field === 선택분야));
+  });
+  그리기();
+});
+
+$reset.addEventListener("click", () => {
+  $search.value = "";
+  선택분야 = "전체";
+  분야버튼그리기();
+  그리기();
+  $search.focus();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== $search) {
+    e.preventDefault();
+    $search.focus();
+  }
+  if (e.key === "Escape" && document.activeElement === $search) {
+    $search.value = "";
+    그리기();
+  }
+});
+
+/* ── 시작 ── */
+분야버튼그리기();
+그리기();
+</script>
+</body>
+</html>
