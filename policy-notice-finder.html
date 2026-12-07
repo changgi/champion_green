@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7EBEE">
 <title>정책 공지 찾기 · 행정안전부 대변인실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +111,8 @@
   .chip:focus-visible,#search:focus-visible,.reset:focus-visible,.tel:focus-visible{
     outline:2px solid var(--focus);outline-offset:2px;
   }
+  /* 터치 조작: 두 번 탭 확대 지연 없이 바로 반응 */
+  #search,.chip,.reset,.tel{touch-action:manipulation;}
 
   /* ── 카드 ─────────────────────────────── */
   .grid{
@@ -179,6 +182,10 @@
     header.masthead{padding:36px 0 20px;}
     .tally{width:100%;justify-content:flex-start;}
     .kbd{display:none;}
+    /* 모바일 터치 영역 44px 이상 (BeUI/Mobbin 기준) */
+    .chip{min-height:44px;padding:10px 14px;}
+    .reset{min-height:44px;padding:12px 20px;}
+    .tel{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;}
@@ -222,7 +229,7 @@
   </main>
 
   <footer>
-    <span>전체 10건 · 단일 HTML 배포본</span>
+    <span>샘플 데이터 10건 · 단일 HTML 배포본</span>
     <span>내부 직원용 · 대변인실</span>
   </footer>
 </div>
