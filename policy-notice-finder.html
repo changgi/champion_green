@@ -11,8 +11,8 @@
     --paper:#E7EBEE;
     --card:#FFFFFF;
     --ink:#0E1A24;
-    --ink-2:#5A6B78;
-    --ink-3:#8B99A3;
+    --ink-2:#465869;
+    --ink-3:#5A6B78;
     --rule:#CDD6DC;
     --mark:#DFF23F;
     --focus:#0E1A24;
@@ -170,10 +170,16 @@
   .reset:hover{background:#1d2f3d;}
 
   footer{
-    margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);
+    margin-top:44px;padding:16px 0 10px;border-top:1px solid var(--rule);
     font-family:var(--mono);font-size:11px;color:var(--ink-3);
-    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.04em;
+    display:grid;grid-template-columns:1.1fr auto 1.1fr;gap:14px 28px;align-items:start;
+    letter-spacing:.04em;min-height:44px;
   }
+  footer .foot-col{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;}
+  footer h3{margin:0 0 4px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;}
+  footer nav.foot-mid{justify-self:center;}
+  footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);display:inline-flex;align-items:center;min-height:26px;}
+  footer a:hover{color:var(--ink);border-bottom-color:var(--ink);}
 
   @media (max-width:560px){
     .wrap{padding:0 18px 64px;}
@@ -184,6 +190,11 @@
     .chip{min-height:44px;padding:10px 14px;}
     .reset{min-height:44px;padding:12px 20px;}
     .tel{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;}
+  }
+  @media (max-width:700px){
+    footer{grid-template-columns:1fr;gap:16px;}
+    footer nav.foot-mid{justify-self:start;}
+    footer a{min-height:44px;}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;}
@@ -248,8 +259,22 @@
   </main>
 
   <footer>
-    <span>샘플 데이터 10건 · 단일 HTML 배포본</span>
-    <span>내부 직원용 · 대변인실</span>
+    <div class="foot-col">
+      <h3>정책 공지 찾기</h3>
+      <span>샘플 데이터 10건 · 단일 HTML 배포본 · v1.1.0</span>
+      <span>내부 직원용 · 대변인실</span>
+    </div>
+    <nav class="foot-col foot-mid" aria-label="관련 링크">
+      <h3>바로 가기</h3>
+      <a href="./policy-notice-finder.html">이 도구</a>
+      <a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부</a>
+      <a href="https://github.com/changgi/champion_green" target="_blank" rel="noopener">GitHub 저장소</a>
+    </nav>
+    <div class="foot-col">
+      <h3>데이터 · 고지</h3>
+      <span>© 2026 송창기 · 모든 권리 보유</span>
+      <span>출처: 행정안전부 정책브리핑(샘플) · 최종 갱신 2026-12-08</span>
+    </div>
   </footer>
 </div>
 
