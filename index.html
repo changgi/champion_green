@@ -78,7 +78,7 @@
   figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff;}
   figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin-top:9px;}
   .shots{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start;}
-  .shots .phone img{width:100%;}
+  .shots .phone img{width:100%;max-height:460px;object-fit:cover;object-position:top;}
   .shots .phone figcaption{max-width:300px;}
 
   .rows{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:14px;}
@@ -120,6 +120,7 @@
     .rows{grid-template-columns:1fr;}
     .shots{grid-template-columns:1fr;}
     .shots .phone{max-width:300px;}
+    .shots .phone img{max-height:520px;}
     .sec{margin-top:48px;}
     .cross{grid-template-columns:1fr;margin-top:48px;}
     .cross a+a{border-left:0;border-top:1px solid var(--rule);padding-left:0;}
