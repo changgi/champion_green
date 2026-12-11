@@ -61,17 +61,33 @@
 "학교 안전점검 결과 발표": "School safety inspection results announced",
 "행정안전부": "Ministry of the Interior and Safety",
 "행정안전부 대변인실 · 정책 공지 안내": "Ministry of the Interior and Safety · Spokesperson's Office · policy notices",
-"행정혁신": "Administrative innovation"
+"행정혁신": "Administrative innovation",
+"업무 도구 시나리오 · 대변인실": "Work-tool scenario · Spokesperson's Office",
+"샘플 데이터 10건 · 단일 HTML 배포본 · v1.2.0": "10 sample notices · single-HTML build · v1.2.0",
+"전시장 218점": "Portfolio · 218 works",
+"구조도 3장": "Architecture · 3 sheets",
+"출처: 행정안전부 정책브리핑(샘플) · 최종 갱신 2026-12-11": "Source: Ministry of the Interior and Safety policy briefing (sample) · last updated 11 Dec 2026","G4 · 업무 유틸 · 행정안전부 대변인실 정책 공지": "G4 · Work utility · MOIS Spokesperson's Office","정책 공지를, 담당과까지 한 화면에서.": "Policy notices,<br><span class=\"mark\">down to the desk</span><br>on one screen.","행정안전부 대변인실의 정책 공지를 제목·분야로 걸러 담당과와 전화번호를 바로 확인하는 단일 HTML 도구입니다. 빌드도 서버도 외부 API도 없이 파일 하나로 동작합니다.": "A single HTML tool that filters the Ministry of the Interior and Safety's policy notices by title or field and shows the owning desk and phone number at once. One file, with no build, no server and no external API.","도구 열기": "Open the tool","배포": "Build","파일 1개": "One file","빌드·서버·API 0": "No build, server or API","데이터": "Data","샘플 10건": "10 samples","UI 확인용 데이터": "UI sample data","분야": "Fields","6개": "Six","검색·필터·연락처": "Search · filter · call","버전": "Version","실제 화면 · 1440px — 검색창과 분야 칩, 카드마다 담당과와 번호": "Live screen · 1440px — search box, field chips, a desk and number on every card","390px — 카드 한 장씩, 전화번호는 44px 터치 영역": "390px — one card per row, phone number at a 44px touch target","정책 공지 찾기 도구의 첫 화면 — 검색창, 분야 필터, 공지 카드 10건": "First screen of the policy notice finder — search box, field filters, ten notice cards","390px 화면 — 한 줄에 카드 하나, 44px 터치 영역": "390px screen — one card per row, 44px touch targets","기능": "Features","여섯 가지만 합니다. 검색하고, 거르고, 전화합니다.": "Six things only: search, filter, call.","제목·분야 검색": "Search by title or field","부분 일치로 걸러 일치한 글자를 형광으로 표시합니다. / 키로 검색창에, Esc 로 지웁니다.": "Partial match, with the hit highlighted. <code>/</code> jumps to the search box, <code>Esc</code> clears it.","여섯 분야 칩에 분야별 건수를 붙였습니다. 선택 상태는 aria-pressed 로 노출합니다.": "Six field chips, each with its count; the selected one is exposed through aria-pressed.","결과 수": "Result count","검색과 필터에 맞춰 즉시 갱신합니다. 처음 10건, ‘안전’으로 두 건.": "Updates as you type: ten at first, two for ‘safety’.","빈 결과": "Empty state","맞는 공지가 없으면 안내와 함께 조건 초기화 버튼을 보입니다.": "When nothing matches, a note and a clear-filters button.","연락처": "Phone numbers","담당과 번호를 tel: 링크로 두어 폰에서 눌러 바로 통화합니다.": "Each desk number is a tel: link, so a tap on a phone calls it.","접근성·모바일": "Access & mobile","h1 하나, aria-live 결과 영역, 포커스 링, 움직임 줄이기 존중. 390px 가로 넘침 0, 터치 44px.": "One h1, an aria-live result area, focus rings, reduced-motion respected. No overflow at 390px, 44px targets.","데이터와 배포": "Data & deployment","policy-notice-finder.html 한 파일 (빌드 없음)": "<code>policy-notice-finder.html</code> — one file, no build","화면 안 const 정책공지 배열 10건 — 샘플": "A <code>const notices</code> array inside the page — 10 sample rows","실데이터": "Real data","같은 형식으로 배열을 바꿔 넣으면 그대로 동작": "Swap the array for the same shape and the tool just works","서체": "Type","IBM Plex Sans KR · Mono 자체 호스팅": "IBM Plex Sans KR · Mono, self-hosted","바깥으로 나가는 값": "Values leaving the page","0 — 외부 API·CDN·저장 없음": "0 — no external API, CDN or storage","검증": "Verification","2026-12-11 라이브 실측.": "Measured on the live site, 11 Dec 2026.","100.0 A+ · P0 게이트 4/4 · 1920/390 넘침 0 · 콘솔 오류 0": "100.0 A+ · P0 gates 4/4 · no overflow at 1920/390 · 0 console errors","기능 스모크": "Function smoke","10건 → ‘안전’ 2건 · 분야 필터 · 빈 결과/초기화 · 단축키 · tel:": "10 notices → 2 for ‘safety’ · field filter · empty state/reset · shortcuts · tel:","외부 요청": "External requests","0건 (자체 호스팅 폰트만)": "0 (self-hosted fonts only)","행정안전부 대변인실 업무를 가정한 단일 HTML 도구 · v1.2.0": "A single HTML tool built around a MOIS Spokesperson's Office workflow · v1.2.0","샘플 데이터 · 외부 API 없음": "Sample data · no external API","관련": "Related","최종 갱신 2026-12-11": "Last updated 11 Dec 2026"
 };
   var RULES = [["(\\d[\\d,]*)건 표시 중", "g", "$1 shown"]];
   var TITLE_EN = "Policy notice finder · Ministry of the Interior and Safety";
   var META_EN = {"description": "Filter the Ministry of the Interior and Safety's policy notices by title or field and see the responsible division and phone number on one screen. A single HTML file with no build step and no external API.", "og:title": "Policy notice finder · Ministry of the Interior and Safety", "og:description": "Filter policy notices by title and field, with the responsible division and contact number on one screen.", "og:locale": "en_US"};
-  var SITE_CSS = "";
+  var SITE_CSS = ".masthead-top .ls,.foot-top .ls{--ls-line:#CDD6DC;--ls-ink:#0E1A24;border-radius:2px;padding:0;gap:0;" +
+    "font-family:'IBM Plex Mono',ui-monospace,'Consolas',monospace;font-weight:500;font-size:11px;letter-spacing:.12em}" +
+    ".masthead-top .ls a{min-width:44px;min-height:44px;padding:0;border-radius:2px}" +
+    ".masthead-top .ls .ls-sep{display:none}" +
+    ".masthead-top .ls a+a{border-left:1px solid var(--ls-line)}" +
+    ".masthead-top .ls a[aria-current=\"true\"]{background:#0E1A24;color:#FFF;text-decoration:none}" +
+    ".masthead-top .ls a:hover{background:#DDE4E9}";
 
   var KO = /[\uac00-\ud7af]/;
   var KO_G = /[\uac00-\ud7af]/g;
   var script = document.currentScript || document.querySelector('script[src*="i18n.js"]');
   var ds = (script && script.dataset) || {};
+  /* 페이지별 EN 제목·설명 — 같은 스크립트를 쓰는 여러 면이 서로 다른 카드를 갖도록 */
+  if (ds.titleEn) TITLE_EN = ds.titleEn;
+  if (ds.descEn) META_EN.description = ds.descEn;
+  if (ds.ogTitleEn) META_EN['og:title'] = ds.ogTitleEn;
+  if (ds.ogDescEn) META_EN['og:description'] = ds.ogDescEn;
   var theme = ds.theme || 'light';
   var slotSel = ds.slot || '';
   var LS_KEY = ds.ls || 'pickle-lang';
@@ -364,5 +380,7 @@
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
+  /* 페이지 스크립트가 같은 사전을 읽을 수 있게 — 영문 화면에서 검색·필터가 번역된 글자를 대상으로 돌도록 */
+  window.__lsLookup = function (s) { return lookup(s); };
   window.__lsPick = pick;
 })();

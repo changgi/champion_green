@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script id="lang-boot">/* KO/EN — 접속 환경(시간대+브라우저 언어) 자동 판별, 첫 페인트 전에 확정한다. */ 
+(function(){try{var K=['pickle-lang'],m=location.search.match(/[?&]lang=(en|ko)\b/),q=m?m[1]:'',s='';try{for(var i=0;i<K.length;i++){var v=(localStorage.getItem(K[i])||'').toLowerCase();if(v==='en'||v==='ko'){s=v;break}}}catch(e){}var L=q||s||(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();if(tz==='Asia/Seoul'||nl.indexOf('ko')===0)return 'ko'}catch(e){}return 'en'})();var r=document.documentElement;r.setAttribute('lang',L);r.setAttribute('data-lang',L);if(!q&&L==='en'){try{var u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}}if(L==='en'){r.setAttribute('data-en-pending','');var st=document.createElement('style');st.id='lang-gate';st.textContent='html[data-en-pending]{background:#E7EBEE}html[data-en-pending] body{visibility:hidden}';(document.head||r).appendChild(st);var done=false;function rel(){if(done)return;done=true;r.removeAttribute('data-en-pending')}function probe(){if(done)return;r.removeAttribute('data-en-pending');var ok=false;try{var b=document.body,a=b?(b.innerText||'').match(/[A-Za-z\uac00-\ud7af]/g)||[]:[];if(a.length){var k=0;for(var i=0;i<a.length;i++){if(/[\uac00-\ud7af]/.test(a[i]))k++}ok=(k/a.length)<0.05}}catch(e){}if(ok){done=true}else{r.setAttribute('data-en-pending','')}}function start(){if(done)return;var T=[0,80,180,320,520,800,1200];for(var i=0;i<T.length;i++)setTimeout(probe,T[i]);setTimeout(rel,1600)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0)}}catch(e){try{document.documentElement.removeAttribute('data-en-pending')}catch(e2){}}})();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E7EBEE">
+<title>정책 공지 찾기 — 담당과와 연락처를 한 화면에서</title>
+<link rel="stylesheet" href="./fonts/fonts.css">
+<meta name="description" content="정책 공지 10건을 제목·분야로 걸러 담당과와 전화번호를 한 화면에서 확인하는 단일 HTML 도구. 빌드·서버·외부 API 없이 파일 하나로 동작한다.">
+<link rel="canonical" href="https://champion-green-eight.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="정책 공지 찾기 — 담당과와 연락처를 한 화면에서">
+<meta property="og:description" content="정책 공지를 제목·분야로 걸러 담당과와 전화번호를 한 화면에서 확인하는 단일 HTML 도구.">
+<meta property="og:url" content="https://champion-green-eight.vercel.app/">
+<meta property="og:site_name" content="송창기 · ARCHIVE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://champion-green-eight.vercel.app/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="정책 공지 찾기 — 담당과와 연락처를 한 화면에서">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정책 공지 찾기 — 담당과와 연락처를 한 화면에서">
+<meta name="twitter:description" content="정책 공지를 제목·분야로 걸러 담당과와 전화번호를 한 화면에서 확인하는 단일 HTML 도구.">
+<meta name="twitter:image" content="https://champion-green-eight.vercel.app/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23DFF23F'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='34' font-weight='bold' text-anchor='middle' fill='%230E1A24'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
+<style>
+  :root{
+    --paper:#E7EBEE;
+    --card:#FFFFFF;
+    --ink:#0E1A24;
+    --ink-2:#465869;
+    --ink-3:#5A6B78;
+    --rule:#CDD6DC;
+    --mark:#DFF23F;
+    --sans:"IBM Plex Sans KR", system-ui, -apple-system, "Malgun Gothic", "맑은 고딕", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:clip;}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+  a,button{touch-action:manipulation;}
+  a{color:inherit;}
+
+  .masthead{padding:44px 0 8px;}
+  .masthead-top{display:flex;align-items:center;gap:16px;}
+  .eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--rule);}
+  h1{font-size:clamp(32px,5.4vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.08;margin:26px 0 16px;word-break:keep-all;}
+  h1 .mark{background:linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 94%, transparent 94%);padding:0 3px;}
+  .lede{margin:0;max-width:62ch;color:var(--ink-2);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;}
+
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:2px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background-color .12s ease,border-color .12s ease;}
+  .btn:hover{background:#1d2f3d;}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule);}
+  .btn.ghost:hover{background:#DDE4E9;border-color:var(--ink-2);}
+  .btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0 0;border-top:1px solid var(--rule);}
+  .fact{padding:14px 18px 16px 0;border-bottom:1px solid var(--rule);}
+  .fact dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0;}
+  .fact dd{margin:6px 0 0;font-size:19px;font-weight:600;letter-spacing:-.02em;}
+  .fact dd span{display:block;font-size:12px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-top:2px;}
+
+  .sec{margin-top:64px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px;}
+  .sec-no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);}
+  .sec-head h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0;}
+  .sec-intro{margin:11px 0 0;color:var(--ink-2);font-size:15px;}
+
+  figure{margin:34px 0 0;}
+  figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff;}
+  figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin-top:9px;}
+  .shots{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start;}
+  .shots .phone img{width:100%;}
+  .shots .phone figcaption{max-width:300px;}
+
+  .rows{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:14px;}
+  .row{padding:16px 0 18px;border-bottom:1px solid var(--rule);}
+  .row-top{display:flex;align-items:baseline;gap:10px;}
+  .row-no{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);}
+  .row h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;}
+  .row p{margin:6px 0 0;color:var(--ink-2);font-size:15px;line-height:1.62;}
+  .row code{font-family:var(--mono);font-size:12px;background:#DDE4E9;padding:1px 4px;border-radius:2px;}
+
+  table{width:100%;border-collapse:collapse;margin-top:14px;}
+  th,td{text-align:left;vertical-align:top;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;}
+  th{width:30%;font-weight:600;color:var(--ink);white-space:nowrap;padding-right:18px;}
+  td{color:var(--ink-2);}
+  td code{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:#DDE4E9;padding:1px 4px;border-radius:2px;}
+
+  .cross{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:64px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);}
+  .cross a{display:flex;flex-direction:column;gap:4px;padding:20px 0;text-decoration:none;min-height:44px;}
+  .cross a+a{border-left:1px solid var(--rule);padding-left:24px;}
+  .cross .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);}
+  .cross .v{font-size:18px;font-weight:600;letter-spacing:-.01em;}
+  .cross .v::after{content:" →";font-weight:400;}
+  .cross a:hover .v{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px 32px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);}
+  footer h3{margin:0 0 6px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;}
+  footer .col{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere;}
+  footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);display:inline-flex;align-items:center;min-height:26px;min-width:44px;}
+  footer a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  .foot-end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;border-top:1px solid var(--rule);padding-top:12px;margin-top:6px;}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px 56px;}
+    .masthead{padding:30px 0 4px;}
+    h1{margin:20px 0 12px;}
+    .lede{font-size:15.5px;}
+    .facts{grid-template-columns:1fr 1fr;margin-top:30px;}
+    .fact:nth-child(2n){padding-left:16px;border-left:1px solid var(--rule);}
+    .rows{grid-template-columns:1fr;}
+    .shots{grid-template-columns:1fr;}
+    .shots .phone{max-width:300px;}
+    .sec{margin-top:48px;}
+    .cross{grid-template-columns:1fr;margin-top:48px;}
+    .cross a+a{border-left:0;border-top:1px solid var(--rule);padding-left:0;}
+    footer{grid-template-columns:1fr;gap:16px;}
+    footer a{min-height:44px;}
+    .btn{width:100%;}
+  }
+  @media (max-width:640px){
+    .eyebrow{font-size:10px;letter-spacing:.14em;}
+    table,tbody,tr,th,td{display:block;}
+    th{width:auto;padding:16px 0 2px;border-bottom:0;}
+    td{padding:0 0 16px;border-bottom:1px solid var(--rule);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+<script src="i18n.js" data-slot=".masthead-top" data-title-en="Policy notice finder — desk and phone number on one screen" data-desc-en="Filter the Ministry of the Interior and Safety's policy notices by title or field and see the owning desk and phone number on one screen. A single HTML file with no build, no server and no external API." data-og-title-en="Policy notice finder — desk and phone number on one screen" data-og-desc-en="Filter policy notices by title and field, with the owning desk and phone on one screen." defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="eyebrow">G4 · 업무 유틸 · 행정안전부 대변인실 정책 공지</div>
+    </div>
+    <h1>정책 공지를,<br><span class="mark">담당과까지</span><br>한 화면에서.</h1>
+    <p class="lede">행정안전부 대변인실의 정책 공지를 제목·분야로 걸러 담당과와 전화번호를 바로 확인하는 단일 HTML 도구입니다. 빌드도 서버도 외부 API도 없이 파일 하나로 동작합니다.</p>
+    <div class="cta">
+      <a class="btn" href="./policy-notice-finder.html">도구 열기</a>
+      <a class="btn ghost" href="https://github.com/changgi/champion_green" target="_blank" rel="noopener">GitHub 저장소</a>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>배포</dt><dd>파일 1개<span>빌드·서버·API 0</span></dd></div>
+      <div class="fact"><dt>데이터</dt><dd>샘플 10건<span>UI 확인용 데이터</span></dd></div>
+      <div class="fact"><dt>분야</dt><dd>6개<span>검색·필터·연락처</span></dd></div>
+      <div class="fact"><dt>버전</dt><dd>v1.2.0<span>2026-12-11</span></dd></div>
+    </dl>
+  </header>
+
+  <figure class="shots">
+    <div>
+      <img src="./shot-wide.png" width="1440" height="820" alt="정책 공지 찾기 도구의 첫 화면 — 검색창, 분야 필터, 공지 카드 10건">
+      <figcaption>실제 화면 · 1440px — 검색창과 분야 칩, 카드마다 담당과와 번호</figcaption>
+    </div>
+    <div class="phone">
+      <img src="./shot-mobile.png" width="390" height="844" alt="390px 화면 — 한 줄에 카드 하나, 44px 터치 영역">
+      <figcaption>390px — 카드 한 장씩, 전화번호는 44px 터치 영역</figcaption>
+    </div>
+  </figure>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">01</span><h2>기능</h2></div>
+    <p class="sec-intro">여섯 가지만 합니다. 검색하고, 거르고, 전화합니다.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="row-top"><span class="row-no">01</span><h3>제목·분야 검색</h3></div>
+        <p>부분 일치로 걸러 일치한 글자를 형광으로 표시합니다. <code>/</code> 키로 검색창에, <code>Esc</code> 로 지웁니다.</p>
+      </div>
+      <div class="row">
+        <div class="row-top"><span class="row-no">02</span><h3>분야 필터</h3></div>
+        <p>여섯 분야 칩에 분야별 건수를 붙였습니다. 선택 상태는 aria-pressed 로 노출합니다.</p>
+      </div>
+      <div class="row">
+        <div class="row-top"><span class="row-no">03</span><h3>결과 수</h3></div>
+        <p>검색과 필터에 맞춰 즉시 갱신합니다. 처음 10건, ‘안전’으로 두 건.</p>
+      </div>
+      <div class="row">
+        <div class="row-top"><span class="row-no">04</span><h3>빈 결과</h3></div>
+        <p>맞는 공지가 없으면 안내와 함께 조건 초기화 버튼을 보입니다.</p>
+      </div>
+      <div class="row">
+        <div class="row-top"><span class="row-no">05</span><h3>연락처</h3></div>
+        <p>담당과 번호를 tel: 링크로 두어 폰에서 눌러 바로 통화합니다.</p>
+      </div>
+      <div class="row">
+        <div class="row-top"><span class="row-no">06</span><h3>접근성·모바일</h3></div>
+        <p>h1 하나, aria-live 결과 영역, 포커스 링, 움직임 줄이기 존중. 390px 가로 넘침 0, 터치 44px.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">02</span><h2>데이터와 배포</h2></div>
+    <table>
+      <tbody>
+        <tr><th>배포</th><td><code>policy-notice-finder.html</code> 한 파일 (빌드 없음)</td></tr>
+        <tr><th>데이터</th><td>화면 안 <code>const 정책공지</code> 배열 10건 — 샘플</td></tr>
+        <tr><th>실데이터</th><td>같은 형식으로 배열을 바꿔 넣으면 그대로 동작</td></tr>
+        <tr><th>서체</th><td>IBM Plex Sans KR · Mono 자체 호스팅</td></tr>
+        <tr><th>바깥으로 나가는 값</th><td>0 — 외부 API·CDN·저장 없음</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">03</span><h2>검증</h2></div>
+    <p class="sec-intro">2026-12-11 라이브 실측.</p>
+    <table>
+      <tbody>
+        <tr><th>design-17</th><td>100.0 A+ · P0 게이트 4/4 · 1920/390 넘침 0 · 콘솔 오류 0</td></tr>
+        <tr><th>UI Craft strict</th><td>CORE 6/6 · EXT 9/9 · 100.0</td></tr>
+        <tr><th>기능 스모크</th><td>10건 → ‘안전’ 2건 · 분야 필터 · 빈 결과/초기화 · 단축키 · tel:</td></tr>
+        <tr><th>외부 요청</th><td>0건 (자체 호스팅 폰트만)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <nav class="cross" aria-label="관련 링크">
+    <a href="https://changgi.archives.ai.kr/hub/" target="_blank" rel="noopener">
+      <span class="k">Portfolio</span>
+      <span class="v">전시장 218점</span>
+    </a>
+    <a href="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener">
+      <span class="k">Architecture</span>
+      <span class="v">구조도 3장</span>
+    </a>
+  </nav>
+
+  <footer>
+    <div class="col">
+      <h3>정책 공지 찾기</h3>
+      <span>행정안전부 대변인실 업무를 가정한 단일 HTML 도구 · v1.2.0</span>
+      <span>샘플 데이터 · 외부 API 없음</span>
+    </div>
+    <div class="col">
+      <h3>바로 가기</h3>
+      <a href="./policy-notice-finder.html">도구 열기</a>
+      <a href="https://github.com/changgi/champion_green" target="_blank" rel="noopener">GitHub 저장소</a>
+      <a href="https://github.com/changgi/champion_green#readme" target="_blank" rel="noopener">README</a>
+    </div>
+    <div class="col">
+      <h3>관련</h3>
+      <a href="https://changgi.archives.ai.kr/hub/" target="_blank" rel="noopener">전시장 218점</a>
+      <a href="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener">구조도 3장</a>
+      <a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부</a>
+    </div>
+    <div class="foot-end">
+      <span>© 2026 송창기 · 모든 권리 보유</span>
+      <span>최종 갱신 2026-12-11</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

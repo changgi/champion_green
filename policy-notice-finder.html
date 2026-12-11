@@ -36,6 +36,8 @@
 
   /* ── 머리말 ───────────────────────────── */
   header.masthead{padding:56px 0 28px;}
+  .masthead-top{display:flex;align-items:center;gap:16px;}
+  .masthead-top .eyebrow{flex:1;min-width:0;}
   .eyebrow{
     font-family:var(--mono);
     font-size:11px;
@@ -129,7 +131,7 @@
     display:flex;flex-direction:column;
     transition:transform .14s ease, box-shadow .14s ease;
   }
-  .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(14,26,36,.09);}
+  .card:hover{border-color:var(--ink-2);background:#FBFCFC;}
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   .field-tag{
     display:inline-flex;align-items:center;gap:7px;
@@ -181,6 +183,7 @@
   footer .foot-col{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;}
   footer h3{margin:0 0 4px;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;}
   footer nav.foot-mid{justify-self:center;}
+  footer nav.foot-mid a{white-space:nowrap;}
   footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);display:inline-flex;align-items:center;min-height:26px;}
   footer a:hover{color:var(--ink);border-bottom-color:var(--ink);}
 
@@ -216,22 +219,24 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="정책 공지 찾기 · 행정안전부 대변인실">
-<meta name="twitter:description" content="부처 보도자료와 정책 공지를 한 화면에서 찾는 실무 도구 — 키워드·기간·부처 필터, 배포 경로, 근무 시간대별 흐름까지.">
+<meta name="twitter:description" content="정책 공지 10건을 제목·분야로 걸러 담당과와 전화번호를 한 화면에서 확인하는 단일 HTML 도구. 빌드·서버·외부 API 없이 파일 하나로 동작한다.">
 <meta name="twitter:image" content="https://champion-green-eight.vercel.app/og.png">
 <link rel="canonical" href="https://champion-green-eight.vercel.app/policy-notice-finder.html">
-<meta name="description" content="부처 보도자료와 정책 공지를 한 화면에서 찾는 실무 도구 — 키워드·기간·부처 필터, 배포 경로, 근무 시간대별 흐름까지.">
+<meta name="description" content="정책 공지 10건을 제목·분야로 걸러 담당과와 전화번호를 한 화면에서 확인하는 단일 HTML 도구. 빌드·서버·외부 API 없이 파일 하나로 동작한다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="정책 공지 찾기 · 행정안전부 대변인실">
-<meta property="og:description" content="부처 보도자료와 정책 공지를 한 화면에서 찾는 실무 도구 — 키워드·기간·부처 필터.">
+<meta property="og:description" content="정책 공지를 제목·분야로 걸러 담당과와 전화번호를 한 화면에서 확인하는 단일 HTML 도구.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23DFF23F'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' text-anchor='middle' fill='%230E1A24'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
-<script src="i18n.js" defer></script>
+<script src="i18n.js" data-slot=".masthead-top" defer></script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="masthead">
-    <div class="eyebrow">행정안전부 대변인실 · 정책 공지 안내</div>
+    <div class="masthead-top">
+      <div class="eyebrow">행정안전부 대변인실 · 정책 공지 안내</div>
+    </div>
     <h1>담당과와 연락처를<br><span class="mark">한 화면에서</span> 찾습니다</h1>
     <p class="lede">제목이나 분야를 입력하면 바로 걸러집니다. 연락처를 누르면 전화가 연결됩니다.</p>
   </header>
@@ -265,19 +270,21 @@
   <footer>
     <div class="foot-col">
       <h3>정책 공지 찾기</h3>
-      <span>샘플 데이터 10건 · 단일 HTML 배포본 · v1.1.0</span>
-      <span>내부 직원용 · 대변인실</span>
+      <span>샘플 데이터 10건 · 단일 HTML 배포본 · v1.2.0</span>
+      <span>업무 도구 시나리오 · 대변인실</span>
     </div>
     <nav class="foot-col foot-mid" aria-label="관련 링크">
       <h3>바로 가기</h3>
       <a href="./policy-notice-finder.html">이 도구</a>
-      <a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부</a>
       <a href="https://github.com/changgi/champion_green" target="_blank" rel="noopener">GitHub 저장소</a>
+      <a href="https://changgi.archives.ai.kr/hub/" target="_blank" rel="noopener">전시장 218점</a>
+      <a href="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener">구조도 3장</a>
+      <a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부</a>
     </nav>
     <div class="foot-col">
       <h3>데이터 · 고지</h3>
       <span>© 2026 송창기 · 모든 권리 보유</span>
-      <span>출처: 행정안전부 정책브리핑(샘플) · 최종 갱신 2026-12-08</span>
+      <span>출처: 행정안전부 정책브리핑(샘플) · 최종 갱신 2026-12-11</span>
     </div>
   </footer>
 </div>
@@ -319,6 +326,13 @@ const $reset  = document.getElementById("reset");
 let 선택분야 = "전체";
 
 /* ── 유틸 ── */
+/* 영문 화면이면 사전(i18n.js)으로 옮긴 글자로 검색·표시한다 — 번역된 화면에서도 검색이 맞물리게 */
+const isEN = () => (document.documentElement.getAttribute('data-lang') || 'ko') === 'en';
+const L = (s) => {
+  if (!isEN()) return s;
+  try { return (window.__lsLookup && window.__lsLookup(s)) || s; } catch (e) { return s; }
+};
+
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
@@ -345,7 +359,7 @@ function 분야버튼그리기() {
       : `<span class="dot" style="background:${분야색[분야] || "#8B99A3"}"></span>`;
     return `<button class="chip" type="button" data-field="${escapeHtml(분야)}"
               aria-pressed="${분야 === 선택분야}">
-              ${점}${escapeHtml(분야)}<span class="n">${개수}</span>
+              ${점}${escapeHtml(L(분야))}<span class="n">${개수}</span>
             </button>`;
   }).join("");
 }
@@ -358,8 +372,8 @@ function 그리기() {
   const 결과 = 정책공지.filter((n) => {
     const 분야일치 = 선택분야 === "전체" || n.분야 === 선택분야;
     const 검색일치 = !키 ||
-      n.제목.toLowerCase().includes(키) ||
-      n.분야.toLowerCase().includes(키);
+      L(n.제목).toLowerCase().includes(키) ||
+      L(n.분야).toLowerCase().includes(키);
     return 분야일치 && 검색일치;
   });
 
@@ -370,13 +384,13 @@ function 그리기() {
       <div class="card-top">
         <span class="field-tag">
           <span class="dot" style="background:${분야색[n.분야] || "#8B99A3"}"></span>
-          ${highlight(n.분야, 검색어)}
+          ${highlight(L(n.분야), 검색어)}
         </span>
         <span class="no">NO.${String(n.id).padStart(2, "0")}</span>
       </div>
-      <h2 class="title">${highlight(n.제목, 검색어)}</h2>
+      <h2 class="title">${highlight(L(n.제목), 검색어)}</h2>
       <div class="meta">
-        <span class="dept">${escapeHtml(n.담당과)}</span>
+        <span class="dept">${escapeHtml(L(n.담당과))}</span>
         <a class="tel" href="tel:${escapeHtml(n.연락처.replace(/-/g, ""))}">${escapeHtml(n.연락처)}</a>
       </div>
     </article>
