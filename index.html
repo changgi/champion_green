@@ -137,6 +137,18 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important;}
   }
+
+  /* 2026-12-15 — 지금 하는 방식 → 이 도구에서 */
+  .ba{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--rule);max-width:76ch;}
+  .ba li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:13px 0;
+    border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.65;}
+  .ba .bt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);border:1px solid var(--rule);padding:2px 7px;white-space:nowrap;}
+  .ba .bx{color:var(--ink-3);}
+  .ba .ba-arrow{color:var(--ink-2);font-family:var(--mono);}
+  .ba .bh{color:var(--ink);font-weight:600;}
+  .ba .bgrp{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;}
+  @media (max-width:640px){ .ba li{font-size:15px;} }
 </style>
 <script src="i18n.js" data-slot=".masthead-top" data-title-en="Policy notice finder — desk and phone number on one screen" data-desc-en="Filter the Ministry of the Interior and Safety's policy notices by title or field and see the owning desk and phone number on one screen. A single HTML file with no build, no server and no external API." data-og-title-en="Policy notice finder — desk and phone number on one screen" data-og-desc-en="Filter policy notices by title and field, with the owning desk and phone on one screen." defer></script>
 </head>
@@ -145,19 +157,24 @@
 
   <header class="masthead">
     <div class="masthead-top">
-      <div class="eyebrow">G4 · 업무 유틸 · 행정안전부 대변인실 정책 공지</div>
+      <div class="eyebrow">공지·안내를 받는 담당자 · 업무 유틸 · 2026-12</div>
     </div>
-    <h1>정책 공지를,<br><span class="mark">담당과까지</span><br>한 화면에서.</h1>
-    <p class="lede">행정안전부 대변인실의 정책 공지를 제목·분야로 걸러 담당과와 전화번호를 바로 확인하는 단일 HTML 도구입니다. 빌드도 서버도 외부 API도 없이 파일 하나로 동작합니다.</p>
+    <h1>공지 목록에서,<br><span class="mark">담당과와 번호</span>를<br>찾는 일.</h1>
+    <p class="lede">정책 공지·안내문을 받으면 누가 담당인지, 어디로 전화할지 찾느라 목록을 다시 뒤집니다. 이 도구는 제목과 분야로 걸러 <b>담당과와 전화번호를 바로</b> 보여 줍니다. 빌드도 서버도 외부 API도 없이 파일 하나로 도는데, 화면 안에는 행정안전부 대변인실 공지 10건이 샘플로 들어 있습니다.</p>
+    <ul class="ba">
+      <li><span class="bt">지금</span><span class="bx">긴 공지 목록을 위에서부터 읽어 담당과를 찾는다</span><span class="ba-arrow" aria-hidden="true">→</span><span class="bgrp"><span class="bt">여기서는</span><span class="bh">제목·분야 두 글자로 걸러 바로 보인다</span></span></li>
+      <li><span class="bt">지금</span><span class="bx">부서명을 찾은 뒤 전화번호를 따로 찾는다</span><span class="ba-arrow" aria-hidden="true">→</span><span class="bgrp"><span class="bt">여기서는</span><span class="bh">카드마다 담당과와 번호가 붙고, 폰에서는 누르면 걸린다</span></span></li>
+      <li><span class="bt">지금</span><span class="bx">부서 인수인계 때 누가 무슨 공지를 받았는지 다시 물어본다</span><span class="ba-arrow" aria-hidden="true">→</span><span class="bgrp"><span class="bt">여기서는</span><span class="bh">공지마다 담당과가 화면에 적혀 그대로 넘긴다</span></span></li>
+    </ul>
     <div class="cta">
       <a class="btn" href="./policy-notice-finder.html">도구 열기</a>
       <a class="btn ghost" href="https://github.com/changgi/champion_green" target="_blank" rel="noopener">GitHub 저장소</a>
     </div>
     <dl class="facts">
       <div class="fact"><dt>배포</dt><dd>파일 1개<span>빌드·서버·API 0</span></dd></div>
-      <div class="fact"><dt>데이터</dt><dd>샘플 10건<span>UI 확인용 데이터</span></dd></div>
-      <div class="fact"><dt>분야</dt><dd>6개<span>검색·필터·연락처</span></dd></div>
-      <div class="fact"><dt>버전</dt><dd>v1.2.0<span>2026-12-11</span></dd></div>
+      <div class="fact"><dt>검색 반영</dt><dd>2.1ms<span>10건 · 이 PC 실측</span></dd></div>
+      <div class="fact"><dt>바깥 요청</dt><dd>0건<span>외부 API·CDN·추적 없음</span></dd></div>
+      <div class="fact"><dt>샘플</dt><dd>10건 · 6분야<span>배열만 바꾸면 실데이터</span></dd></div>
     </dl>
   </header>
 
@@ -173,7 +190,22 @@
   </figure>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-no">01</span><h2>기능</h2></div>
+    <div class="sec-head"><span class="sec-no">01</span><h2>실측</h2></div>
+    <p class="sec-intro">잰 것만 숫자로 적고, 표본과 조건과 한계를 같이 둡니다.</p>
+    <table>
+      <tbody>
+        <tr><th>검색 반영</th><td>2.1ms — 표본 10건 중 ‘안전’ 입력 1회, 조건 1440px·이 PC·2026-12-15. 두 번의 화면 갱신까지 잰 값이고, 다른 기기에서는 달라집니다</td></tr>
+        <tr><th>분야 칩 반영</th><td>20.6ms — 같은 조건에서 칩 1회 누름. 10장 카드를 다시 그리는 시간이 들어 있습니다</td></tr>
+        <tr><th>바깥 요청</th><td>0건 — 같은 조건, 문서가 부른 요청 9개를 모두 셈. 서체도 저장소에서 셉니다</td></tr>
+        <tr><th>찾은 건수</th><td>‘안전’ → 2건 · 전체 10건 — 화면 안 배열 기준. 실제 기관 자료로 잰 값이 아닙니다</td></tr>
+        <tr><th>검색 정확도</th><td>8/8 (100%) — 질의 8건(분야 이름 6 + 제목 낱말 2)의 결과 건수가 데이터에서 손으로 센 기대값과 모두 일치. 표본은 화면 안 10건(합성)이라 실제 기관 자료의 정확도는 아닙니다</td></tr>
+        <tr><th>한계</th><td>어긋남 보정·유사어 추천은 없습니다. 표본이 10건이라 1,000건 규모의 응답 시간은 재지 않았습니다</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-no">02</span><h2>기능</h2></div>
     <p class="sec-intro">여섯 가지만 합니다. 검색하고, 거르고, 전화합니다.</p>
     <div class="rows">
       <div class="row">
@@ -204,21 +236,23 @@
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-no">02</span><h2>데이터와 배포</h2></div>
+    <div class="sec-head"><span class="sec-no">03</span><h2>데이터와 배포</h2></div>
     <table>
       <tbody>
         <tr><th>배포</th><td><code>policy-notice-finder.html</code> 한 파일 (빌드 없음)</td></tr>
         <tr><th>데이터</th><td>화면 안 <code>const 정책공지</code> 배열 10건 — 샘플</td></tr>
         <tr><th>실데이터</th><td>같은 형식으로 배열을 바꿔 넣으면 그대로 동작</td></tr>
         <tr><th>서체</th><td>IBM Plex Sans KR · Mono 자체 호스팅</td></tr>
-        <tr><th>바깥으로 나가는 값</th><td>0 — 외부 API·CDN·저장 없음</td></tr>
+        <tr><th>처리 위치</th><td>검색·걸러내기·전화 걸기가 모두 브라우저 안에서 끝나고, 저장(쿠키·DB)도 하지 않습니다</td></tr>
+        <tr><th>AI 사용</th><td>없음 — 모델 호출이 0건이라 로컬 모델(Ollama·vLLM)도 필요 없고, 망분리 PC에서도 같은 방식으로 돕니다</td></tr>
+        <tr><th>바깥으로 나가는 값</th><td>0 — 외부 API·CDN·추적·저장 없음</td></tr>
       </tbody>
     </table>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="sec-no">03</span><h2>검증</h2></div>
-    <p class="sec-intro">2026-12-11 라이브 실측.</p>
+    <div class="sec-head"><span class="sec-no">04</span><h2>검증</h2></div>
+    <p class="sec-intro">2026-12-15 라이브 실측 · 위 01 실측과 같은 조건.</p>
     <table>
       <tbody>
         <tr><th>design-17</th><td>100.0 A+ · P0 게이트 4/4 · 1920/390 넘침 0 · 콘솔 오류 0</td></tr>
